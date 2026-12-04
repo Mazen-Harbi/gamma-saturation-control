@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import Adw from 'gi://Adw';
+import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 
 import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
@@ -98,6 +99,18 @@ export default class GammaSaturationPreferences extends ExtensionPreferences {
         resetRow.activatable_widget = resetButton;
         resetGroup.add(resetRow);
 
+        const compatGroup = new Adw.PreferencesGroup({
+            title: _('Compatibility'),
+        });
+        page.add(compatGroup);
+
+        const shellUiRow = new Adw.SwitchRow({
+            title: _('Include the top bar and shell menus'),
+            subtitle: _('Leave this off with Blur my Shell: its panel blur samples the screen and would flicker.'),
+        });
+        settings.bind('include-shell-ui', shellUiRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+        compatGroup.add(shellUiRow);
+
         const screenshotGroup = new Adw.PreferencesGroup({
             title: _('Screenshots'),
         });
@@ -115,7 +128,7 @@ export default class GammaSaturationPreferences extends ExtensionPreferences {
 
         aboutGroup.add(new Adw.ActionRow({
             title: _('Version'),
-            subtitle: this.metadata['version-name'] ?? '1.0.4',
+            subtitle: this.metadata['version-name'] ?? '1.0.5',
         }));
 
         aboutGroup.add(new Adw.ActionRow({

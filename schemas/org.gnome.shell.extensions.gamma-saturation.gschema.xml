@@ -23,5 +23,15 @@
       </description>
     </key>
 
+    <key name="include-shell-ui" type="b">
+      <default>false</default>
+      <summary>Include the top bar and shell menus</summary>
+      <description>
+        Apply the effect to the shell's own interface as well. Leave this off
+        with Blur my Shell: its panel blur samples the screen while the effect
+        is active, and the panel flickers.
+      </description>
+    </key>
+
   </schema>
 </schemalist>

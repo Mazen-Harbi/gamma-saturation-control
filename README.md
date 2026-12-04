@@ -114,13 +114,25 @@ There are two reliable ways around it:
 
 This has not been checked on GNOME 50.
 
+## Blur my Shell
+
+The effect is attached to the windows (with the wallpaper behind them) and to
+the shell dialogs, not to the top bar itself. Blur my Shell paints the panel by
+sampling the framebuffer it is drawing into, and an offscreen pass over the panel
+turns that into a feedback loop: the panel and its icons flicker. Because the
+panel samples what is already drawn, its blurred background still picks up the
+processed desktop.
+
+If you do not use that extension and want the bar itself processed as well, turn
+on *Include the top bar and shell menus* in the settings.
+
 ## How it works
 
 GNOME Shell composites the desktop into an offscreen texture and paints that
-texture to the screen. A `Shell.GLSLEffect` attached to the top-level UI group
-(`Main.layoutManager.uiGroup`) can replace that paint with its own shader, which
-is why the effect covers everything at once — windows, wallpaper, top bar and
-shell dialogs — rather than only the contents of application windows.
+texture to the screen. A `Shell.GLSLEffect` attached to a container group can
+replace that paint with its own shader, which is why the effect covers whole
+groups at once — windows, wallpaper and shell dialogs — rather than only the
+contents of application windows.
 
 Per pixel, the shader does five things:
 
