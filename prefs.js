@@ -106,7 +106,7 @@ export default class GammaSaturationPreferences extends ExtensionPreferences {
 
         const shellUiRow = new Adw.SwitchRow({
             title: _('Include the top bar and shell menus'),
-            subtitle: _('Leave this off with Blur my Shell: its panel blur samples the screen and would flicker.'),
+            subtitle: _('Turn this off if the panel flickers while Blur my Shell is enabled.'),
         });
         settings.bind('include-shell-ui', shellUiRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         compatGroup.add(shellUiRow);
@@ -128,7 +128,7 @@ export default class GammaSaturationPreferences extends ExtensionPreferences {
 
         aboutGroup.add(new Adw.ActionRow({
             title: _('Version'),
-            subtitle: this.metadata['version-name'] ?? '1.0.5',
+            subtitle: this.metadata['version-name'] ?? '1.0.6',
         }));
 
         aboutGroup.add(new Adw.ActionRow({

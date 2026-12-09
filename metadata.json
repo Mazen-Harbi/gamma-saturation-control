@@ -12,6 +12,6 @@
   ],
   "settings-schema": "org.gnome.shell.extensions.gamma-saturation",
   "url": "https://github.com/Mazen-Harbi/gamma-saturation-control",
-  "version": 6,
-  "version-name": "1.0.5"
+  "version": 7,
+  "version-name": "1.0.6"
 }

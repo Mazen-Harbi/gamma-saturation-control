@@ -2,13 +2,12 @@
 //
 // Gamma & Saturation Control — screen-wide saturation and gamma.
 //
-// The effect is attached to the groups that hold the desktop content: the
-// windows together with the wallpaper behind them, and the shell dialogs. The
-// top bar and the shell menus are left out on purpose. Blur my Shell paints its
-// panel blur by sampling the framebuffer it is drawing into, and an offscreen
-// pass above the panel turns that into a feedback loop that flickers. The
-// "include-shell-ui" setting switches back to the whole UI group for people who
-// do not use that extension.
+// The effect is attached to the whole UI group, so it covers windows, the
+// desktop background, the top bar and shell dialogs alike. The
+// "include-shell-ui" setting drops the top bar from the chain for people whose
+// panel flickers with Blur my Shell: that extension paints the panel blur by
+// sampling the framebuffer it is drawing into, and an offscreen pass above the
+// panel turns that into a feedback loop.
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
